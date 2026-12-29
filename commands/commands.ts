@@ -2,6 +2,7 @@ import { SharedSlashCommand } from '@discordjs/builders'
 import { ChatInputCommandInteraction } from 'discord.js'
 import { rechelp } from './commands/rechelp.ts'
 import { rec } from './commands/rec.ts'
+import { recfirst } from './commands/recfirst.ts'
 import { recq } from './commands/recq.ts'
 import { recd } from './commands/recd.ts'
 import { recswap } from './commands/recswap.ts'
@@ -21,6 +22,7 @@ export type RecbotCommand = {
 export const commands: Map<string, RecbotCommand> = new Map([
     [rechelp.data.name, rechelp],
     [rec.data.name, rec],
+    [recfirst.data.name, recfirst],
     [recq.data.name, recq],
     [recmove.data.name, recmove],
     [recswap.data.name, recswap],
