@@ -170,6 +170,13 @@ test('waits through open checks and network errors until the PR is merged', linu
     assert.equal(calls, 3)
 })
 
+test('ignores hints gh prints to stderr', linuxOnly, t => {
+    const { code, output, calls } = waitForMerge(t, 'echo "hint: try something" >&2; [ $count = 1 ] && echo OPEN || echo MERGED')
+    assert.equal(code, 0)
+    assert.match(output, /PR #7 MERGED/)
+    assert.equal(calls, 2)
+})
+
 test('reports a PR closed without merging', linuxOnly, t => {
     const { code, output } = waitForMerge(t, 'echo CLOSED')
     assert.equal(code, 2)
