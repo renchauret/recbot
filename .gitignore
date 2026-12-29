@@ -3,3 +3,5 @@
 node_modules
 .env
 db/guilds
+.claude/worktrees
+.claude/settings.local.json

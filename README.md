@@ -28,6 +28,17 @@ whenever a command is added or its description changes.
 
 `npm test` runs the unit tests and `npm run typecheck` type checks the project.
 
+## Changing and deploying with Claude
+
+The `recbot-change` skill in `.claude/skills` lets Claude Code change the bot,
+including from a phone through Remote Control (`claude rc`, run from this repo).
+Claude makes the change on a new branch and opens a PR. Merging the PR is the
+approval to deploy: Claude then pulls `main`, runs the checks and restarts the
+bot in its own terminal window. Say "deploy recbot" to do that last step alone.
+
+It needs Linux with LXTerminal and a logged-in `gh`. The bot's output is also
+written to `~/.local/state/recbot/recbot.log`.
+
 ## Environment
 
 Configuration is read from `.env`:
