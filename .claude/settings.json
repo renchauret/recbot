@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(.claude/skills/recbot-change/scripts/deploy.sh)",
+      "Bash(.claude/skills/recbot-change/scripts/wait-for-merge.sh *)",
+      "Bash(npm ci)",
+      "Bash(npm test)",
+      "Bash(npm run typecheck)",
+      "Bash(git fetch origin)",
+      "Bash(gh pr view *)"
+    ],
+    "deny": [
+      "Bash(npm start)",
+      "Bash(npm start *)",
+      "Bash(npm run start)",
+      "Bash(npm run start *)"
+    ]
+  }
+}
