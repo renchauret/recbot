@@ -5,6 +5,7 @@ import { randomInt } from 'crypto'
 import { getPreferredChannel } from '../util/get-preferred-channel.ts'
 import { postTrackPoll } from './track-poll/track-poll.ts'
 import { logger } from '../util/logger.ts'
+import { discussionPrompts } from '../util/discussion-prompts.ts'
 
 const promptDiscussion = async (guildId: string) => {
     const channel = await getPreferredChannel(guildId)
@@ -33,7 +34,7 @@ const promptDiscussion = async (guildId: string) => {
         logger.error(`Failed to post track poll for guild ${guildId}: ${e}`)
     }
 
-    await channel.send(`## Let's discuss!\n${messageOptions[randomInt(0, messageOptions.length)](latestPickedRec.name)}`)
+    await channel.send(`## Let's discuss!\n${discussionPrompts[randomInt(0, discussionPrompts.length)](latestPickedRec.name)}`)
 
     // Only after the prompt is out, so a failed send is retried on the next tick.
     await markRecDiscussed(guildId, latestPickedRec.pickedDate)
@@ -63,17 +64,3 @@ export const startPromptDiscussionJob = () => {
     })
     logger.log(`started promptdiscussion job with cronTime ${cron}`)
 }
-
-const messageOptions: ((recName: string) => string)[] = [
-    (recName: string) => `Did you like ${recName} ?`,
-    (recName: string) => `What was your favorite track on ${recName} ?`,
-    (recName: string) => `What was your least favorite track on ${recName} ?`,
-    (recName: string) => `What's one thing that ${recName} did well?`,
-    (recName: string) => `What's one thing that ${recName} did not do well?`,
-    (recName: string) => `What would you rate ${recName} out of 10?`,
-    (recName: string) => `What were you doing while listening to ${recName}? Did it suit that activity well?`,
-    (recName: string) => `What did ${recName} make you think of?`,
-    (recName: string) => `What emotion did you feel while listening to ${recName} ?`,
-    (recName: string) => `Did you add ${recName} to your own library?`,
-    (recName: string) => `What's worth saying about ${recName} ?`,
-]
